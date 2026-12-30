@@ -1,0 +1,26 @@
+# Rust build products
+/target/
+**/target/
+
+# Local validation output and preserved historical snapshots
+/artifacts/
+/.backup-*/
+/.gpui-blocks-backup-*/
+/.gpui-blocks-stage*-backup-*/
+/.gpui-blocks-consolidated-backup-*/
+/*.backup-*
+/**/*.bak-*
+/**/*.before-*.bak
+
+# Local consolidation records and environment-specific backup trees
+/rust_ui_toolkit_step1_2/
+/CONSOLIDATION-REPORT.md
+/README-STEP3-4.md
+
+# Editor and OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+**/*.backup-*

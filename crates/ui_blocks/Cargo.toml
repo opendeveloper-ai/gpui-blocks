@@ -1,0 +1,19 @@
+[package]
+name = "gpui-blocks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+description = "Reusable GPUI widgets and a WGPU viewport toolkit for Rust desktop applications"
+keywords = ["gpui", "gui", "widgets", "toolkit", "rust"]
+categories = ["gui", "accessibility"]
+
+[dependencies]
+ui_backend.workspace = true
+ui_core.workspace = true
+ui_macro.workspace = true
+ui_viewport3d.workspace = true
+gpui-kit.workspace = true

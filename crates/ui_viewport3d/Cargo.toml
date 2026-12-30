@@ -1,0 +1,23 @@
+[package]
+name = "ui_viewport3d"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+description = "Scene, interaction, asset, and WGPU rendering primitives for GPUI Blocks"
+keywords = ["wgpu", "3d", "viewport", "scene", "assets"]
+categories = ["rendering", "rendering::engine", "rendering::data-formats"]
+
+[features]
+default = ["wgpu-backend"]
+wgpu-backend = ["dep:wgpu"]
+
+[dependencies]
+bytemuck.workspace = true
+ui_core.workspace = true
+image = { workspace = true, features = ["png", "jpeg"] }
+serde_json = "1.0"
+wgpu = { workspace = true, optional = true }

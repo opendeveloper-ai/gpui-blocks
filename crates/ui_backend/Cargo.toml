@@ -1,0 +1,23 @@
+[package]
+name = "ui_backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+description = "GPUI Kit renderer adapter for renderer-neutral GPUI Blocks UI values"
+keywords = ["gpui", "gui", "renderer", "widgets"]
+categories = ["gui", "accessibility"]
+
+[features]
+default = ["desktop"]
+desktop = []
+
+[dependencies]
+async-channel.workspace = true
+gpui-kit.workspace = true
+image.workspace = true
+ui_core.workspace = true
+ui_viewport3d.workspace = true
