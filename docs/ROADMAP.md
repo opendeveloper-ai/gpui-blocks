@@ -7,11 +7,11 @@
 - Passed offscreen and scene GPU smoke examples on Intel UHD Graphics.
 - Added approved MIT and Apache 2.0 license files to the root and all five crate roots.
 - Pushed the verified `main` branch with CI, security, issue, and release infrastructure.
+- Changed the GitHub repository to public after the approved license files were pushed.
 
 ## In progress
 
 - Confirm the first GitHub CI and Security workflow runs.
-- Change the GitHub repository to public under the maintainer's approval.
 - Set the prepared social preview in repository settings.
 - Complete a dependency advisory review and decide whether crates.io publication is in scope.
 

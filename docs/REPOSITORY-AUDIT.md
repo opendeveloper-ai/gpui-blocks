@@ -14,7 +14,7 @@ This audit covers workspace manifests, source and public facades, macro expansio
 | Medium | A facade test retained an obsolete argument after the scene-editor API cleanup. | `ui_blocks` facade tests | Removed the stale argument. All 135 workspace tests passed. |
 | Medium | Crate manifests lacked consistent repository and package metadata. | All five crate manifests | Added descriptions, repository/homepage/README URLs, keywords, and categories. Cargo metadata and package listing passed. |
 | Medium | The README and guides did not consistently distinguish implemented behavior from planned or unverified behavior. | Project documentation | Updated project and API docs to match audited behavior. Release and documentation builds passed. |
-| Medium | Neither initial local tree contained Git history. | Git state and release workflow | Initialized `main`, configured `origin`, created conventional commits, and pushed the verified branch. The GitHub repository is currently private. |
+| Medium | Neither initial local tree contained Git history. | Git state and release workflow | Initialized `main`, configured `origin`, created conventional commits, pushed the verified branch, and changed the repository to public with owner approval. |
 | Medium | A local dependency advisory scan could not run because `cargo audit` is unavailable. | Dependency security review | Added the GitHub Security workflow. Its first run is pending completion. |
 
 ## Confirmed implementation coverage
@@ -36,4 +36,4 @@ This audit covers workspace manifests, source and public facades, macro expansio
 
 ## Current release state
 
-The code validation and package file listing are green, and both approved license texts are present. The verified `main` branch is pushed. The repository remains private while the approved visibility change is being applied. See [publication readiness](PUBLICATION-READINESS.md), [release guide](RELEASE.md), and [validation report](VALIDATION-REPORT.md).
+The code validation and package archive checks are green, both approved license texts are present in every crate, and the verified `main` branch is pushed. The GitHub repository is public. See [publication readiness](PUBLICATION-READINESS.md), [release guide](RELEASE.md), and [validation report](VALIDATION-REPORT.md).

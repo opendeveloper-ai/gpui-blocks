@@ -23,7 +23,7 @@ The workspace lockfile is checked in and the pinned Rust 1.95.0 toolchain passes
 ## Release gates
 
 - **License:** maintainer approved `MIT OR Apache-2.0`; `LICENSE-MIT` and `LICENSE-APACHE` are present at the root and in all five crate roots.
-- **GitHub visibility:** the verified `main` branch is pushed. The repository is private; the owner approved changing it to public after license addition. The visibility change is pending.
+- **GitHub visibility:** the verified `main` branch is pushed and the repository is public after the owner-approved visibility change.
 - **Crates.io:** package publication, ownership, name availability, and consumer installation from crates.io have not been tested. No automatic publish workflow is configured.
 - **Dependency security:** local `cargo audit` is unavailable. The GitHub Security workflow's first run is pending.
 - **Cross-platform support:** only Windows 11 with Rust 1.95.0 was validated locally. macOS and Linux are not claimed as verified.

@@ -5,7 +5,7 @@
 - Workspace validation passed on Windows with Rust 1.95.0; see [validation report](VALIDATION-REPORT.md).
 - The approved dual license is included at the repository root and in all five crate roots.
 - The verified `main` branch is pushed to the configured GitHub repository.
-- The repository is private. The maintainer approved public visibility after the license was added; that visibility change is pending.
+- The repository is public after the owner-approved visibility change.
 - CI and Security workflows were triggered by the push. Confirm both runs before creating a tag.
 - No crates.io publication or binary release has been configured.
 

@@ -10,4 +10,4 @@
 - Add Windows CI, dependency security checks, issue templates, Dependabot, and a tag-driven GitHub release workflow.
 - Add editable feature and architecture diagrams, social preview artwork, and preserve the supplied logo.
 - Validate release build, rustdoc, and both GPU smoke examples on Windows with Intel UHD Graphics.
-- Push the verified `main` branch to the configured GitHub repository. Public visibility is approved and pending; crates.io publication is not configured.
+- Push the verified `main` branch and change the configured GitHub repository to public under owner approval. Crates.io publication is not configured.
