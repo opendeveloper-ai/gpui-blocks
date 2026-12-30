@@ -2,11 +2,12 @@
 
 ## Unreleased
 
-- Consolidate the Cargo workspace at the repository root and preserve the prior tree in a complete backup.
-- Repair strict Clippy findings in viewport asset, editor, renderer, and widget code.
-- Remove the unconnected `Viewport3D::on_pick` ID callback; retain the working coordinate request API and add a macro diagnostic regression test.
-- Replace staged/deferred README content with current feature boundaries and add subsystem documentation.
-- Add crate package metadata and GitHub issue, CI, security, dependency, and release configuration.
-- Add editable diagrams and branded feature/social artwork.
-- Final full validation and GitHub publication remain pending.
-
+- Consolidate the real workspace at the repository root and preserve the former nested workspace outside it.
+- Repair strict Clippy findings and remove the unconnected viewport pick-ID callback.
+- Add regression coverage for the viewport macro API and pass 135 workspace tests.
+- Add crate metadata, dual MIT/Apache 2.0 license files, and packageable version requirements for path and Git dependencies.
+- Add current API, architecture, accessibility, rendering, and publication-readiness documentation.
+- Add Windows CI, dependency security checks, issue templates, Dependabot, and a tag-driven GitHub release workflow.
+- Add editable feature and architecture diagrams, social preview artwork, and preserve the supplied logo.
+- Validate release build, rustdoc, and both GPU smoke examples on Windows with Intel UHD Graphics.
+- Push the verified `main` branch to the configured GitHub repository. Public visibility is approved and pending; crates.io publication is not configured.

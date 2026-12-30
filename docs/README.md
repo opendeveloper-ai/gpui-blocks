@@ -16,6 +16,7 @@ Start with the repository [README](../README.md), then choose a guide:
 - [Testing](TESTING.md) — unit, integration, GPU, and surface validation.
 - [Repository audit](REPOSITORY-AUDIT.md) — findings and repair status.
 - [Validation report](VALIDATION-REPORT.md) — exact commands and results.
+- [Publication readiness](PUBLICATION-READINESS.md) — crate package review and release gates.
 - [Release](RELEASE.md) — tag and GitHub release procedure.
 - [Security](SECURITY.md) — reporting and dependency review.
 - [Roadmap](ROADMAP.md) — planned work and release gates.

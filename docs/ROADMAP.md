@@ -1,12 +1,19 @@
 # Roadmap
 
-## Release gates in progress
+## Completed
 
-- Finish root consolidation validation and remove the nested workspace only after root checks and tests pass.
-- Complete strict Clippy, release, rustdoc, GPU, native surface, and GPUI window checks.
-- Obtain a license decision and add the selected license files and notices.
-- Complete dependency advisory and package-content review.
-- Publish maintained documentation and CI/release infrastructure.
+- Consolidated the real Cargo workspace at the repository root and moved the original nested workspace outside it after root checks passed.
+- Passed formatting, metadata, workspace check/tests, strict Clippy, release build, and rustdoc generation on Windows.
+- Passed offscreen and scene GPU smoke examples on Intel UHD Graphics.
+- Added approved MIT and Apache 2.0 license files to the root and all five crate roots.
+- Pushed the verified `main` branch with CI, security, issue, and release infrastructure.
+
+## In progress
+
+- Confirm the first GitHub CI and Security workflow runs.
+- Change the GitHub repository to public under the maintainer's approval.
+- Set the prepared social preview in repository settings.
+- Complete a dependency advisory review and decide whether crates.io publication is in scope.
 
 ## Planned
 
@@ -20,4 +27,3 @@
 ## Current scope
 
 The scene model, editor data structures, asset import paths, and renderer features listed in the README already exist in source. Planned work above is not implemented or release-verified.
-

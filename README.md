@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/gpui-blocks.png" alt="GPUI Blocks logo" width="150" />
 </p>
 
@@ -233,11 +233,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [development](docs/DEVELOPMENT.md), and
 
 ## Roadmap
 
-The next work is focused on closing release gates: confirm the project license, finish the strict validation cycle, run and record GPU and native-surface tests, audit the dependency graph, establish CI, and publish reviewed documentation. Broader platform verification and a complete glTF scene pipeline remain future work. See [roadmap](docs/ROADMAP.md).
+Workspace validation and the approved license files are in place. The first GitHub CI and Security runs are pending; broader platform verification, live GPUI surface validation, and a complete glTF scene pipeline remain future work. See the [roadmap](docs/ROADMAP.md) and [publication-readiness report](docs/PUBLICATION-READINESS.md).
 
 ## License
 
-No project `LICENSE` file is present yet. The workspace metadata currently says `MIT OR Apache-2.0`; maintainers must approve and add the corresponding license text before public release. See [license readiness](docs/REPOSITORY-AUDIT.md).
+Licensed under either [MIT](LICENSE-MIT) or [Apache License 2.0](LICENSE-APACHE). Copyright Â© 2026 Open Developer AI. See the [publication-readiness report](docs/PUBLICATION-READINESS.md) for package and release status.
 
 ## Acknowledgments
 
