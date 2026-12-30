@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible GPUI Blocks issue.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Include the smallest reproduction you can and remove secrets or private data.
+  - type: input
+    id: version
+    attributes:
+      label: Revision or version
+      placeholder: Commit SHA or release tag
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and Rust version
+      placeholder: Windows 11, rustc 1.95.0
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and logs
+      description: Include commands and relevant output. For GPU failures, include adapter and backend when known.
+      render: text
+    validations:
+      required: true
+

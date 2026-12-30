@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate tagged source
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Install pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo dependencies and build output
+        uses: Swatinem/rust-cache@v2
+
+      - name: Verify tag matches workspace version
+        shell: pwsh
+        run: |
+          $tagVersion = $env:GITHUB_REF_NAME.TrimStart('v')
+          $workspaceVersion = (cargo metadata --format-version 1 --no-deps | ConvertFrom-Json).workspace_packages | Where-Object { $_.name -eq 'gpui-blocks' } | Select-Object -ExpandProperty version
+          if ($tagVersion -ne $workspaceVersion) {
+            throw "Tag $tagVersion does not match workspace version $workspaceVersion"
+          }
+
+      - name: Formatting
+        run: cargo fmt --all -- --check
+
+      - name: Check
+        run: cargo check --workspace --all-targets --all-features --locked
+
+      - name: Tests
+        run: cargo test --workspace --all-targets --all-features --locked
+
+      - name: Strict Clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+
+      - name: Documentation
+        run: cargo doc --workspace --all-features --no-deps --locked
+
+  github-release:
+    name: Create GitHub Release
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out tag
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Create release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "GPUI Blocks $GITHUB_REF_NAME" --generate-notes --verify-tag
+
