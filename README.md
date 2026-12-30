@@ -31,7 +31,7 @@ GPUI Blocks is an independent toolkit built on the GPUI ecosystem. It adds an ap
 
 ## Project status
 
-GPUI Blocks `0.1.0` is available as a [GitHub Release](https://github.com/opendeveloper-ai/gpui-blocks/releases/tag/v0.1.0). The public `main` branch passed Windows CI with Rust 1.95.0, including formatting, workspace metadata, check, 135 tests, strict Clippy, release build, and documentation generation. Both available GPU smoke examples also passed locally on Intel UHD Graphics. Crates.io publication is not configured. See [the validation report](docs/VALIDATION-REPORT.md) and [release notes](CHANGELOG.md).
+GPUI Blocks `0.1.0` is available as a [GitHub Release](https://github.com/opendeveloper-ai/gpui-blocks/releases/tag/v0.1.0). The public `main` branch passed Windows CI with Rust 1.95.0, including formatting, workspace metadata, check, 135 tests, strict Clippy, release build, and documentation generation. Both available GPU smoke examples also passed locally on Intel UHD Graphics. Crates.io publication will soon be configured. See [the validation report](docs/VALIDATION-REPORT.md) and [release notes](CHANGELOG.md).
 
 ## Capabilities
 
