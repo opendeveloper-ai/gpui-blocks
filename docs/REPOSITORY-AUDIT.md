@@ -8,14 +8,14 @@ This audit covers workspace manifests, source and public facades, macro expansio
 |---|---|---|---|
 | Critical | The actual workspace manifest and crates were nested under the requested repository root. | Workspace manifest and all crates | Consolidated the real workspace at the repository root, preserved the original nested workspace outside it, and passed root formatting, metadata, check, test, Clippy, release, docs, and GPU smoke validation. |
 | High | The public viewport picking callback accepted an ID but was not connected to the renderer. | Viewport builder, renderer, and macro facade | Removed the unconnected callback API and added a macro regression test. The full workspace test suite passes. |
-| High | Workspace metadata declared `MIT OR Apache-2.0` without license text. | Workspace and crate manifests | Added both approved license files at the root and copied each into all five crate roots. `cargo package --workspace --list --allow-dirty` lists both files for every crate. |
+| High | Workspace metadata declared `MIT OR Apache-2.0` without license text. | Workspace and crate manifests | Set workspace metadata to `Apache-2.0`; the Apache license text is present at the root and in all five crate roots. `cargo package --workspace --list --allow-dirty` lists it for every crate. |
 | High | GPUI frame output, offscreen WGPU readback, and native surface rendering could be confused. | GPUI adapter and viewport renderer | Documentation distinguishes these paths. GPU smoke examples passed on Intel UHD Graphics; live GPUI native-surface behavior remains unverified. |
 | Medium | Strict Clippy reported twelve findings across viewport and backend code. | Asset pipeline, glTF validation, editor, renderer, and widgets | Rewrote the flagged patterns without lint suppressions. Full workspace strict Clippy passed. |
 | Medium | A facade test retained an obsolete argument after the scene-editor API cleanup. | `ui_blocks` facade tests | Removed the stale argument. All 135 workspace tests passed. |
 | Medium | Crate manifests lacked consistent repository and package metadata. | All five crate manifests | Added descriptions, repository/homepage/README URLs, keywords, and categories. Cargo metadata and package listing passed. |
 | Medium | The README and guides did not consistently distinguish implemented behavior from planned or unverified behavior. | Project documentation | Updated project and API docs to match audited behavior. Release and documentation builds passed. |
 | Medium | Neither initial local tree contained Git history. | Git state and release workflow | Initialized `main`, configured `origin`, created conventional commits, pushed the verified branch, and changed the repository to public with owner approval. |
-| Medium | A local dependency advisory scan could not run because `cargo audit` is unavailable. | Dependency security review | Added the GitHub Security workflow. Its first run is pending completion. |
+| Medium | The GitHub Security workflow identified vulnerable transitive `zbus` and `zvariant` versions. | Dependency security review | Updated the lockfile to fixed compatible releases; rerun the Security workflow before tagging. |
 
 ## Confirmed implementation coverage
 
@@ -36,4 +36,4 @@ This audit covers workspace manifests, source and public facades, macro expansio
 
 ## Current release state
 
-The code validation and package archive checks are green, both approved license texts are present in every crate, and the verified `main` branch is pushed. The GitHub repository is public. See [publication readiness](PUBLICATION-READINESS.md), [release guide](RELEASE.md), and [validation report](VALIDATION-REPORT.md).
+The code validation and package archive checks are green, the Apache-2.0 license text is present in every crate, and the verified `main` branch is pushed. The GitHub repository is public. See [publication readiness](PUBLICATION-READINESS.md), [release guide](RELEASE.md), and [validation report](VALIDATION-REPORT.md).

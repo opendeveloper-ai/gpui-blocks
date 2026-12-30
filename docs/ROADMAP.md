@@ -5,15 +5,15 @@
 - Consolidated the real Cargo workspace at the repository root and moved the original nested workspace outside it after root checks passed.
 - Passed formatting, metadata, workspace check/tests, strict Clippy, release build, and rustdoc generation on Windows.
 - Passed offscreen and scene GPU smoke examples on Intel UHD Graphics.
-- Added approved MIT and Apache 2.0 license files to the root and all five crate roots.
+- Added the approved Apache-2.0 license file to the root and all five crate roots.
 - Pushed the verified `main` branch with CI, security, issue, and release infrastructure.
 - Changed the GitHub repository to public after the approved license files were pushed.
 
 ## In progress
 
-- Confirm the first GitHub CI and Security workflow runs.
+- Keep the GitHub CI and Security workflow runs green on supported changes.
 - Set the prepared social preview in repository settings.
-- Complete a dependency advisory review and decide whether crates.io publication is in scope.
+- Review future dependency advisories and decide whether crates.io publication is in scope.
 
 ## Planned
 

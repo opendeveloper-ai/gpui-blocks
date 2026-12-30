@@ -13,7 +13,7 @@ Final validation ran from the workspace root with the pinned Rust 1.95.0 toolcha
 | `cargo clippy --workspace --all-targets --all-features -- -D warnings` | Passed | Exit 0 with warnings denied. |
 | `cargo build --workspace --release` | Passed | Exit 0. |
 | `cargo doc --workspace --all-features --no-deps` | Passed | Exit 0. |
-| `cargo package --workspace --no-verify --allow-dirty` | Passed after package metadata repairs | All five crate archives were created locally; both license files appear in each crate's file list. `--no-verify` skips consumer verification, and no package was published. |
+| `cargo package --workspace --no-verify --allow-dirty` | Passed after package metadata repairs | All five crate archives were created locally; the Apache-2.0 license file appears in each crate's file list. `--no-verify` skips consumer verification, and no package was published. |
 | `cargo run -p ui_viewport3d --example gpu-smoke --release` | Passed | Exit 0; adapter reported as Intel(R) UHD Graphics. |
 | `cargo run -p ui_viewport3d --example scene-smoke --release` | Passed | Exit 0; adapter reported as Intel(R) UHD Graphics. |
 
@@ -31,5 +31,5 @@ The GPU examples validate the implemented offscreen and scene-rendering paths on
 - macOS and Linux builds were not run.
 - Live GPUI native window and surface lifecycle behavior was not exercised.
 - Screen-reader behavior, malformed-input fuzzing, performance benchmarks, device-loss recovery, and GPU memory-pressure behavior were not tested.
-- A local dependency advisory scan was not run because `cargo audit` was unavailable in the environment; CI is configured to run it.
+- The initial GitHub Security workflow found vulnerable transitive `zbus` and `zvariant` releases. The lockfile has since been updated to fixed compatible releases; rerun the Security workflow to verify the result.
 - Crates.io package publication was not attempted.

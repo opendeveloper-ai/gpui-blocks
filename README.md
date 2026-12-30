@@ -7,10 +7,20 @@
 <p align="center"><strong>Reusable Rust UI building blocks and a WGPU viewport foundation for GPUI desktop applications.</strong></p>
 
 <p align="center">
-  <img alt="Rust 1.95" src="https://img.shields.io/badge/Rust-1.95-orange?logo=rust&logoColor=white" />
-  <img alt="Rust edition 2024" src="https://img.shields.io/badge/edition-2024-blue" />
-  <img alt="WGPU 30.0.1" src="https://img.shields.io/badge/WGPU-30.0.1-7b61ff" />
-  <img alt="Pre-release" src="https://img.shields.io/badge/status-pre--release-yellow" />
+  <a href="https://github.com/opendeveloper-ai/gpui-blocks/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/opendeveloper-ai/gpui-blocks/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI" /></a>
+  <a href="https://github.com/opendeveloper-ai/gpui-blocks/actions/workflows/security.yml"><img alt="Security workflow status" src="https://img.shields.io/github/actions/workflow/status/opendeveloper-ai/gpui-blocks/security.yml?branch=main&style=for-the-badge&label=Security" /></a>
+  <a href="https://github.com/opendeveloper-ai/gpui-blocks/releases"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/opendeveloper-ai/gpui-blocks?style=for-the-badge&label=release" /></a>
+  <img alt="Apache-2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-4c65d6?style=for-the-badge" />
+  <img alt="Rust 1.95.0, edition 2024" src="https://img.shields.io/badge/Rust-1.95.0%20%7C%20Edition%202024-orange?style=for-the-badge&logo=rust&logoColor=white" />
+  <img alt="WGPU 30.0.1" src="https://img.shields.io/badge/WGPU-30.0.1-7b61ff?style=for-the-badge" />
+</p>
+
+<p align="center">
+  <a href="#install-and-run">Get started</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="assets/feature-overview.png">Feature overview</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="https://github.com/opendeveloper-ai/gpui-blocks/issues">Issues</a>
 </p>
 
 <p align="center">
@@ -21,7 +31,7 @@ GPUI Blocks is an independent toolkit built on the GPUI ecosystem. It adds an ap
 
 ## Project status
 
-The project is pre-release (`0.1.0`). Workspace code and examples are under active audit. The Windows workspace check and test suite passed during root consolidation; strict Clippy and final release/documentation validation are still being completed. The GitHub repository and crate publication are not yet verified as a release. See [the validation report](docs/VALIDATION-REPORT.md).
+GPUI Blocks is at version `0.1.0`. The repository is public and the main branch has passed Windows validation with Rust 1.95.0, including formatting, workspace metadata, check, 135 tests, strict Clippy, release build, documentation generation, and both available GPU smoke examples on Intel UHD Graphics. This is the initial GitHub release; crates.io publication is not configured. See [the validation report](docs/VALIDATION-REPORT.md) and [release notes](CHANGELOG.md).
 
 ## Capabilities
 
@@ -233,11 +243,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [development](docs/DEVELOPMENT.md), and
 
 ## Roadmap
 
-Workspace validation and the approved license files are in place. The first GitHub CI and Security runs are pending; broader platform verification, live GPUI surface validation, and a complete glTF scene pipeline remain future work. See the [roadmap](docs/ROADMAP.md) and [publication-readiness report](docs/PUBLICATION-READINESS.md).
+The `main` branch has passing CI. Cross-platform validation beyond Windows, native GPUI window-surface presentation, and broader glTF scene support remain on the roadmap. See the [roadmap](docs/ROADMAP.md) and [publication-readiness report](docs/PUBLICATION-READINESS.md).
 
 ## License
 
-Licensed under either [MIT](LICENSE-MIT) or [Apache License 2.0](LICENSE-APACHE). Copyright Â© 2026 Open Developer AI. See the [publication-readiness report](docs/PUBLICATION-READINESS.md) for package and release status.
+Licensed under the [Apache License 2.0](LICENSE-APACHE). Copyright © 2026 Open Developer AI. See the [publication-readiness report](docs/PUBLICATION-READINESS.md) for package status.
 
 ## Acknowledgments
 

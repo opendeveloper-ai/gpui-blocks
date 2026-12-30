@@ -6,7 +6,7 @@ Please report suspected vulnerabilities through GitHub's private Security Adviso
 
 ## Current review
 
-No project-defined unsafe blocks were found in the reviewed crate sources; occurrences of the word `unsafe` are in platform capability descriptions and documentation. Asset import paths validate sizes and indices and use bounded worker queues. Cancellation prevents publication but does not interrupt active decode work. The project has no security audit result yet because `cargo audit` was unavailable during the local review; the security workflow is configured to run it in CI.
+No project-defined unsafe blocks were found in the reviewed crate sources; occurrences of the word `unsafe` are in platform capability descriptions and documentation. Asset import paths validate sizes and indices and use bounded worker queues. Cancellation prevents publication but does not interrupt active decode work. The initial GitHub Security workflow identified vulnerable transitive `zbus` and `zvariant` releases. The lockfile now selects fixed compatible releases; the next Security workflow run verifies the correction.
 
 The pinned GPUI Kit revision and the full transitive graph must be included in advisory review. A clean compile does not establish dependency security. No fuzzing, penetration testing, or device-loss recovery review has been completed.
 

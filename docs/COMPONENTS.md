@@ -33,5 +33,5 @@ let status = Column::builder()
     .build();
 ```
 
-Builder signatures can evolve during the 0.1 pre-release. Consult generated rustdoc after the current validation run before relying on a method not shown in repository examples.
+Builder signatures can evolve during the 0.1 release series. Consult generated rustdoc before relying on a method not shown in repository examples.
 

@@ -22,7 +22,7 @@ No. It is an independent toolkit using the GPUI ecosystem.
 
 ## Is it published on crates.io?
 
-No. The repository is pre-release and publication is not configured. License approval and package readiness are outstanding.
+The project has a GitHub release. Crates.io publication is not configured; see the [publication-readiness report](PUBLICATION-READINESS.md).
 
 ## What operating systems are supported?
 
