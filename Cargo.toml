@@ -30,7 +30,7 @@ wgpu = "=30.0.1"
 # Pin the Kit source tree to a release commit. That revision's workspace
 # manifest pins all gpui-pre snapshot crates to =0.3.10. Do not add a second,
 # unrelated Zed GPUI git dependency alongside this umbrella crate.
-gpui-kit = { git = "https://github.com/longbridge/gpui-kit", rev = "99576db58ec8103417c41a092e891b4022d24e7e", default-features = false, features = ["component", "assets"] }
+gpui-kit = { version = "0.8.1", git = "https://github.com/longbridge/gpui-kit", rev = "99576db58ec8103417c41a092e891b4022d24e7e", default-features = false, features = ["component", "assets"] }
 
 # Macro implementation dependencies, used when Step 3 is added.
 proc-macro2 = "1.0"
@@ -38,11 +38,11 @@ quote = "1.0"
 syn = { version = "2.0", features = ["full", "extra-traits", "visit-mut"] }
 
 # Internal workspace crates.
-ui_core = { path = "crates/ui_core" }
-ui_macro = { path = "crates/ui_macro" }
-ui_viewport3d = { path = "crates/ui_viewport3d" }
-ui_backend = { path = "crates/ui_backend" }
-ui_blocks = { package = "gpui-blocks", path = "crates/ui_blocks" }
+ui_core = { version = "0.1.0", path = "crates/ui_core" }
+ui_macro = { version = "0.1.0", path = "crates/ui_macro" }
+ui_viewport3d = { version = "0.1.0", path = "crates/ui_viewport3d" }
+ui_backend = { version = "0.1.0", path = "crates/ui_backend" }
+ui_blocks = { package = "gpui-blocks", version = "0.1.0", path = "crates/ui_blocks" }
 
 [profile.dev.package]
 # Keep framework code usable while retaining debuggable application code.
