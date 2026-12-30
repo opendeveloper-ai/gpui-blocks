@@ -23,9 +23,9 @@ The workspace lockfile is checked in and the pinned Rust 1.95.0 toolchain passes
 ## Release gates
 
 - **License:** maintainer selected Apache-2.0; `LICENSE-APACHE` is present at the root and in all five crate roots.
-- **GitHub visibility:** the verified `main` branch is pushed and the repository is public after the owner-approved visibility change.
+- **GitHub release:** `v0.1.0` is tagged and published as a GitHub Release after CI and Security passed on its source commit.
 - **Crates.io:** package publication, ownership, name availability, and consumer installation from crates.io have not been tested. No automatic publish workflow is configured.
-- **Dependency security:** vulnerable transitive `zbus` and `zvariant` versions were updated in the lockfile; require a passing GitHub Security workflow before tagging.
+- **Dependency security:** vulnerable transitive `zbus` and `zvariant` versions were updated in the lockfile; the GitHub Security workflow passed on the released source commit.
 - **Cross-platform support:** only Windows 11 with Rust 1.95.0 was validated locally. macOS and Linux are not claimed as verified.
 - **GPU presentation:** offscreen and scene smoke examples passed; live native surface presentation through a GPUI window remains unverified.
 

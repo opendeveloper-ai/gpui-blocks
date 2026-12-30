@@ -8,6 +8,7 @@
 - Added the approved Apache-2.0 license file to the root and all five crate roots.
 - Pushed the verified `main` branch with CI, security, issue, and release infrastructure.
 - Changed the GitHub repository to public after the approved license files were pushed.
+- Published the `v0.1.0` GitHub Release after CI and Security passed on its source commit.
 
 ## In progress
 

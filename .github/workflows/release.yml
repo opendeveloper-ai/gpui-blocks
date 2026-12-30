@@ -28,7 +28,12 @@ jobs:
         shell: pwsh
         run: |
           $tagVersion = $env:GITHUB_REF_NAME.TrimStart('v')
-          $workspaceVersion = (cargo metadata --format-version 1 --no-deps | ConvertFrom-Json).workspace_packages | Where-Object { $_.name -eq 'gpui-blocks' } | Select-Object -ExpandProperty version
+          $metadata = cargo metadata --format-version 1 --no-deps | ConvertFrom-Json
+          $workspacePackages = @($metadata.packages | Where-Object { $_.name -eq 'gpui-blocks' })
+          if ($workspacePackages.Count -ne 1) {
+            throw "Expected one gpui-blocks workspace package, found $($workspacePackages.Count)"
+          }
+          $workspaceVersion = $workspacePackages[0].version
           if ($tagVersion -ne $workspaceVersion) {
             throw "Tag $tagVersion does not match workspace version $workspaceVersion"
           }

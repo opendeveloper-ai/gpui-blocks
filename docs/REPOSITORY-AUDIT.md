@@ -15,7 +15,7 @@ This audit covers workspace manifests, source and public facades, macro expansio
 | Medium | Crate manifests lacked consistent repository and package metadata. | All five crate manifests | Added descriptions, repository/homepage/README URLs, keywords, and categories. Cargo metadata and package listing passed. |
 | Medium | The README and guides did not consistently distinguish implemented behavior from planned or unverified behavior. | Project documentation | Updated project and API docs to match audited behavior. Release and documentation builds passed. |
 | Medium | Neither initial local tree contained Git history. | Git state and release workflow | Initialized `main`, configured `origin`, created conventional commits, pushed the verified branch, and changed the repository to public with owner approval. |
-| Medium | The GitHub Security workflow identified vulnerable transitive `zbus` and `zvariant` versions. | Dependency security review | Updated the lockfile to fixed compatible releases; rerun the Security workflow before tagging. |
+| Medium | The GitHub Security workflow identified vulnerable transitive `zbus` and `zvariant` versions. | Dependency security review | Updated the lockfile to fixed compatible releases; the Security workflow passed on the released source commit. |
 
 ## Confirmed implementation coverage
 

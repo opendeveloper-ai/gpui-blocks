@@ -6,12 +6,12 @@
 - The approved Apache-2.0 license is included at the repository root and in all five crate roots.
 - The verified `main` branch is pushed to the configured GitHub repository.
 - The repository is public after the owner-approved visibility change.
-- The verified CI run passed; vulnerable transitive `zbus` and `zvariant` dependencies were updated in the lockfile. Confirm the Security workflow passes before creating the tag.
+- GitHub CI and Security passed on the `v0.1.0` source commit. The annotated `v0.1.0` tag is pushed; the GitHub Release is available at [GPUI Blocks 0.1.0](https://github.com/opendeveloper-ai/gpui-blocks/releases/tag/v0.1.0).
 - No crates.io publication or binary release has been configured.
 
 ## GitHub release
 
-The release workflow is tag-driven and runs formatting, check, tests, Clippy, and docs gates before creating a GitHub Release. It does not publish crates or binaries automatically. Keep the tag version aligned with the workspace version and update `CHANGELOG.md` before tagging.
+The release workflow is tag-driven and runs formatting, check, tests, Clippy, and docs gates before creating a GitHub Release. The initial `v0.1.0` run exposed a version-lookup bug; the guard now reads the `packages` array from Cargo metadata. `v0.1.0` was published manually after CI and Security passed on its source commit. The workflow does not publish crates or binaries automatically. Keep future tags aligned with the workspace version and update `CHANGELOG.md` before tagging.
 
 ## Crates.io readiness
 
