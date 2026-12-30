@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">GPUI Blocks social preview</title>
+  <desc id="desc">GPUI Blocks: reusable Rust UI building blocks, scene tools, and a WGPU viewport foundation for GPUI desktop applications.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08111f"/><stop offset="1" stop-color="#111c31"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#34e1ff"/><stop offset=".56" stop-color="#4d9dff"/><stop offset="1" stop-color="#a080ff"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55e5ff"/><stop offset="1" stop-color="#2878eb"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a9acc"/><stop offset="1" stop-color="#12436b"/></linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#32416f"/><stop offset="1" stop-color="#17213c"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#36506e" stroke-opacity=".24"/></pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+    <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#eef5ff}.muted{fill:#a7b9cf}.pill{fill:#14243b;stroke:#304967;stroke-width:1.2}</style>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="968" cy="326" r="242" fill="#277dff" opacity=".13" filter="url(#blur)"/>
+  <rect x="0" y="0" width="1280" height="7" fill="url(#accent)"/>
+  <image href="gpui-blocks.png" x="58" y="66" width="175" height="175" preserveAspectRatio="xMidYMid meet"/>
+  <text x="265" y="124" font-size="55" font-weight="760" letter-spacing="-1.4">GPUI Blocks</text>
+  <rect x="266" y="148" width="105" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="266" y="204" font-size="25" font-weight="600">Rust UI building blocks</text>
+  <text x="266" y="241" font-size="25" font-weight="600">and a WGPU viewport foundation</text>
+  <text x="266" y="285" class="muted" font-size="17">Reusable components, scene tools, and GPUI Kit integration.</text>
+  <rect x="266" y="328" width="175" height="43" rx="21" class="pill"/><circle cx="287" cy="349" r="4" fill="#43dbff"/><text x="301" y="355" font-size="13" font-weight="700" letter-spacing=".8">RUST TOOLKIT</text>
+  <rect x="453" y="328" width="162" height="43" rx="21" class="pill"/><circle cx="474" cy="349" r="4" fill="#a084ff"/><text x="488" y="355" font-size="13" font-weight="700" letter-spacing=".8">GPUI + KIT</text>
+  <rect x="627" y="328" width="180" height="43" rx="21" class="pill"/><circle cx="648" cy="349" r="4" fill="#5de0ca"/><text x="662" y="355" font-size="13" font-weight="700" letter-spacing=".8">WGPU SCENES</text>
+
+  <!-- abstract scene model -->
+  <rect x="837" y="74" width="384" height="420" rx="28" fill="#0b1628" stroke="#253c5a" stroke-width="1.5"/>
+  <rect x="837" y="74" width="384" height="420" rx="28" fill="url(#grid)" opacity=".8"/>
+  <ellipse cx="1030" cy="360" rx="150" ry="52" fill="#397eff" opacity=".2" filter="url(#blur)"/>
+  <path d="M911 220 1026 158 1144 220 1028 282Z" fill="url(#top)" stroke="#8ceaff" stroke-width="1.5"/>
+  <path d="M911 220 1028 282 1028 414 911 350Z" fill="url(#left)" stroke="#46d5ff" stroke-width="1.5"/>
+  <path d="M1028 282 1144 220 1144 350 1028 414Z" fill="url(#right)" stroke="#718aff" stroke-width="1.5"/>
+  <path d="M1028 282v132m-117-194 117 62 116-62" fill="none" stroke="#c8f5ff" stroke-opacity=".38"/>
+  <circle cx="1028" cy="282" r="5" fill="#e8fbff"/>
+  <path d="M1028 282 1179 167" stroke="#a68cff" stroke-width="2" stroke-dasharray="5 7"/>
+  <circle cx="1179" cy="167" r="6" fill="#a68cff"/>
+  <rect x="865" y="438" width="328" height="36" rx="10" fill="#111e33" stroke="#253c5a"/>
+  <text x="1029" y="462" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#a7b9cf">SCENE MODEL · APPLICATION-DRIVEN RENDERING</text>
+  <text x="60" y="574" class="muted" font-size="14">Independent toolkit for desktop apps built with the GPUI ecosystem</text>
+  <text x="1220" y="574" text-anchor="end" class="muted" font-size="13">opendeveloper-ai / gpui-blocks</text>
+  <rect x="58" y="600" width="1164" height="2" rx="1" fill="url(#accent)" opacity=".7"/>
+</svg>

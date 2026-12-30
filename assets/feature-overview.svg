@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">GPUI Blocks feature overview</title>
+  <desc id="desc">A technical overview of the GPUI Blocks Rust UI toolkit, its widgets, scene and interaction models, WGPU renderer, asset pipeline, accessibility semantics, and application-owned frame bridge.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09111f"/><stop offset="1" stop-color="#101a2d"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#27d9ff"/><stop offset="1" stop-color="#3286ff"/></linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8575ff"/><stop offset="1" stop-color="#45b7ff"/></linearGradient>
+    <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4de5ff"/><stop offset="1" stop-color="#3088ff"/></linearGradient>
+    <linearGradient id="cubeLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1485c3"/><stop offset="1" stop-color="#13517d"/></linearGradient>
+    <linearGradient id="cubeRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#243c69"/><stop offset="1" stop-color="#141f3c"/></linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#35506d" stroke-opacity=".26" stroke-width="1"/></pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#edf5ff}.muted{fill:#9fb2cb}.tiny{font-size:13px;letter-spacing:1.5px;font-weight:700}.label{font-size:16px;font-weight:650}.body{font-size:14px}.card{fill:#111d31;stroke:#263a56;stroke-width:1.5}.inner{fill:#0b1527;stroke:#263a56;stroke-width:1.2}
+    </style>
+  </defs>
+  <rect width="1600" height="900" rx="30" fill="url(#bg)"/>
+  <circle cx="827" cy="365" r="280" fill="#267dff" opacity=".09" filter="url(#glow)"/>
+  <image href="gpui-blocks.png" x="54" y="38" width="74" height="74" preserveAspectRatio="xMidYMid meet"/>
+  <text x="145" y="68" font-size="31" font-weight="750">GPUI Blocks</text>
+  <text x="146" y="97" class="muted" font-size="15">Rust UI building blocks · scene tools · WGPU viewport foundations</text>
+  <rect x="1254" y="48" width="292" height="40" rx="20" fill="#14243c" stroke="#2d4a6d"/>
+  <circle cx="1278" cy="68" r="5" fill="#43dcff"/>
+  <text x="1293" y="73" class="tiny" font-size="12">RUST  ·  GPUI  ·  WGPU</text>
+
+  <!-- UI foundation -->
+  <rect x="54" y="150" width="344" height="456" rx="22" class="card"/>
+  <text x="82" y="192" class="tiny" fill="#62dfff">01  /  UI FOUNDATION</text>
+  <text x="82" y="222" font-size="22" font-weight="700">Build with typed blocks</text>
+  <text x="82" y="248" class="body muted">Renderer-neutral values, rendered by GPUI Kit</text>
+  <g>
+    <rect x="82" y="274" width="288" height="66" rx="13" class="inner"/>
+    <rect x="96" y="290" width="34" height="34" rx="9" fill="#153651"/><path d="M105 298h16M105 306h11M105 314h14" stroke="#39d5ff" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="145" y="301" class="label">Components</text><text x="145" y="322" class="body muted">Controls, containers, navigation</text>
+    <rect x="82" y="352" width="288" height="66" rx="13" class="inner"/>
+    <rect x="96" y="368" width="34" height="34" rx="9" fill="#27254e"/><circle cx="113" cy="385" r="7" fill="none" stroke="#a28aff" stroke-width="2.5"/><path d="M113 372v6M113 392v6M100 385h6M120 385h6" stroke="#a28aff" stroke-width="2"/>
+    <text x="145" y="379" class="label">Signals + macro</text><text x="145" y="400" class="body muted">State handles and #[widget]</text>
+    <rect x="82" y="430" width="288" height="66" rx="13" class="inner"/>
+    <rect x="96" y="446" width="34" height="34" rx="9" fill="#143943"/><path d="M103 463h20M113 453v20" stroke="#4de5cf" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="145" y="457" class="label">Accessibility</text><text x="145" y="478" class="body muted">Roles, labels, values, live regions</text>
+  </g>
+  <rect x="82" y="520" width="288" height="52" rx="12" fill="#13233a"/>
+  <text x="100" y="542" class="body" font-weight="650">Facade → Block tree → GPUI Kit</text>
+  <text x="100" y="560" class="body muted" font-size="12">GPUI runtime stays in the backend crate</text>
+
+  <!-- Scene / viewport -->
+  <rect x="418" y="150" width="724" height="456" rx="22" class="card"/>
+  <text x="446" y="192" class="tiny" fill="#9389ff">02  /  SCENE + INTERACTION</text>
+  <text x="446" y="222" font-size="22" font-weight="700">A reusable 3D foundation</text>
+  <text x="446" y="248" class="body muted">Hierarchy · transforms · camera · CPU picking · editor models</text>
+  <rect x="446" y="269" width="668" height="302" rx="16" fill="#091422" stroke="#263a56"/>
+  <rect x="446" y="269" width="668" height="302" rx="16" fill="url(#grid)" opacity=".7"/>
+  <path d="M446 486h668M779 269v302" stroke="#3d5876" stroke-opacity=".25"/>
+  <ellipse cx="761" cy="479" rx="184" ry="48" fill="#216eff" opacity=".18" filter="url(#glow)"/>
+  <path d="M684 373 782 322 876 373 778 424Z" fill="url(#cubeTop)" stroke="#8deeff" stroke-width="1.4"/>
+  <path d="M684 373 778 424 778 531 684 480Z" fill="url(#cubeLeft)" stroke="#4bd9ff" stroke-width="1.4"/>
+  <path d="M778 424 876 373 876 480 778 531Z" fill="url(#cubeRight)" stroke="#6387ff" stroke-width="1.4"/>
+  <path d="M779 424v107M684 373l94 51M876 373l-98 51" stroke="#c9f7ff" stroke-opacity=".38"/>
+  <circle cx="778" cy="424" r="5" fill="#fff"/>
+  <path d="M778 424 945 347" stroke="#8a7cff" stroke-width="2" stroke-dasharray="5 7"/>
+  <circle cx="945" cy="347" r="6" fill="#a693ff"/>
+  <rect x="913" y="290" width="176" height="236" rx="12" fill="#0b1527" stroke="#314764"/>
+  <text x="932" y="318" class="tiny" font-size="11">SCENE TREE</text>
+  <circle cx="936" cy="347" r="4" fill="#4bd9ff"/><text x="950" y="352" class="body">Root</text>
+  <path d="M938 357v24m0 0h10" stroke="#385778" stroke-width="1.4"/>
+  <circle cx="950" cy="381" r="4" fill="#a28aff"/><text x="964" y="386" class="body">Camera</text>
+  <path d="M938 391v24m0 0h10" stroke="#385778" stroke-width="1.4"/>
+  <circle cx="950" cy="415" r="4" fill="#44dbcf"/><text x="964" y="420" class="body">Mesh node</text>
+  <rect x="930" y="445" width="142" height="54" rx="9" fill="#121f34"/>
+  <text x="941" y="466" class="body muted" font-size="12">Perspective camera</text><text x="941" y="485" class="body" font-size="12">Orbit · pan · zoom</text>
+  <text x="474" y="548" class="body muted" font-size="12">Conceptual technical diagram · no application screenshot</text>
+
+  <!-- GPU and assets -->
+  <rect x="1162" y="150" width="384" height="456" rx="22" class="card"/>
+  <text x="1190" y="192" class="tiny" fill="#65d6ff">03  /  GPU + ASSETS</text>
+  <text x="1190" y="222" font-size="22" font-weight="700">Render with control</text>
+  <text x="1190" y="248" class="body muted">Application-owned device and frame loop</text>
+  <rect x="1190" y="274" width="328" height="82" rx="14" class="inner"/>
+  <rect x="1207" y="292" width="44" height="44" rx="11" fill="#163652"/><path d="M1218 304h22v20h-22zM1223 299v5m12-5v5m-12 20v5m12-5v5m-17-17h5m17 0h-5m-17 8h5m17 0h-5" fill="none" stroke="#47dcff" stroke-width="2"/>
+  <text x="1266" y="307" class="label">WGPU scene renderer</text><text x="1266" y="329" class="body muted">Offscreen or caller-owned surface</text>
+  <rect x="1190" y="368" width="328" height="82" rx="14" class="inner"/>
+  <rect x="1207" y="386" width="44" height="44" rx="11" fill="#28234c"/><path d="M1218 398h23v19h-23zM1222 394h15M1221 422h16" fill="none" stroke="#aa8cff" stroke-width="2" stroke-linecap="round"/>
+  <text x="1266" y="401" class="label">Asset pipeline</text><text x="1266" y="423" class="body muted">OBJ · PNG · JPEG · static glTF</text>
+  <rect x="1190" y="462" width="328" height="82" rx="14" class="inner"/>
+  <rect x="1207" y="480" width="44" height="44" rx="11" fill="#143a3a"/><path d="M1218 503h21M1223 497l-5 6 5 6M1234 497l5 6-5 6" fill="none" stroke="#4de5cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1266" y="495" class="label">Frame bridge</text><text x="1266" y="517" class="body muted">CPU readback → GPUI image</text>
+  <text x="1190" y="576" class="body muted" font-size="12">Native interop is scaffold-only; no zero-copy claim.</text>
+
+  <!-- data flow footer -->
+  <rect x="54" y="636" width="1492" height="204" rx="22" fill="#101c30" stroke="#283d59" stroke-width="1.5"/>
+  <text x="82" y="679" class="tiny" fill="#64dcff">APPLICATION-DRIVEN FRAME FLOW</text>
+  <text x="82" y="710" class="body muted">Two distinct render targets; the GPUI bridge uses a CPU-readback snapshot.</text>
+  <g font-size="14" font-weight="650">
+    <rect x="82" y="747" width="248" height="55" rx="12" fill="#142941" stroke="#285273"/><text x="103" y="781">Scene + WGPU renderer</text>
+    <path d="M337 774h43" stroke="url(#purple)" stroke-width="3"/><path d="m373 766 10 8-10 8" fill="none" stroke="#6ccfff" stroke-width="3"/>
+    <rect x="392" y="747" width="233" height="55" rx="12" fill="#142941" stroke="#285273"/><text x="412" y="781">Offscreen target</text>
+    <path d="M632 774h43" stroke="url(#purple)" stroke-width="3"/><path d="m668 766 10 8-10 8" fill="none" stroke="#6ccfff" stroke-width="3"/>
+    <rect x="687" y="747" width="233" height="55" rx="12" fill="#142941" stroke="#285273"/><text x="707" y="781">CPU readback frame</text>
+    <path d="M927 774h43" stroke="url(#purple)" stroke-width="3"/><path d="m963 766 10 8-10 8" fill="none" stroke="#6ccfff" stroke-width="3"/>
+    <rect x="982" y="747" width="233" height="55" rx="12" fill="#142941" stroke="#285273"/><text x="1002" y="781">ViewportFrameStream</text>
+    <path d="M1222 774h43" stroke="url(#purple)" stroke-width="3"/><path d="m1258 766 10 8-10 8" fill="none" stroke="#6ccfff" stroke-width="3"/>
+    <rect x="1277" y="747" width="239" height="55" rx="12" fill="#142941" stroke="#285273"/><text x="1298" y="781">GPUI compositor</text>
+  </g>
+  <text x="82" y="823" class="body muted" font-size="12">A separate surface path renders to an application-owned WGPU surface; it is not the GPUI image bridge.</text>
+</svg>
