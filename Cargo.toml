@@ -35,7 +35,7 @@ gpui-kit = { version = "0.8.1", git = "https://github.com/longbridge/gpui-kit", 
 # Macro implementation dependencies, used when Step 3 is added.
 proc-macro2 = "1.0"
 quote = "1.0"
-syn = { version = "2.0", features = ["full", "extra-traits", "visit-mut"] }
+syn = { version = "3.0", features = ["full", "extra-traits", "visit-mut"] }
 
 # Internal workspace crates.
 ui_core = { version = "0.1.0", path = "crates/ui_core" }
