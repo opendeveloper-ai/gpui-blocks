@@ -14,7 +14,7 @@ This audit covers workspace manifests, source and public facades, macro expansio
 | Medium | A facade test retained an obsolete argument after the scene-editor API cleanup. | `ui_blocks` facade tests | Removed the stale argument. All 135 workspace tests passed. |
 | Medium | Crate manifests lacked consistent repository and package metadata. | All five crate manifests | Added descriptions, repository/homepage/readme, keywords and categories. Workspace metadata completed successfully. |
 | Medium | The README and documentation did not consistently distinguish implemented behavior from planned or unverified behavior. | Project documentation | Reworked the README and feature guides to match the audited APIs. Release build and documentation generation passed. |
-| Medium | Neither initial local tree contained Git history, and the remote was empty during inspection. | Git state and release workflow | Original files were backed up before consolidation. Git initialization and publishing still need to be completed. |
+| Medium | Neither initial local tree contained Git history, and the remote was empty during inspection. | Git state and release workflow | Initialized a new local `main` history with `origin` set to the requested repository. The original nested workspace is preserved outside the project root; the initial push is still pending. |
 | Medium | A local advisory scan could not be run because `cargo audit` was unavailable. | Dependency security review | Added a CI security workflow. A local advisory database scan remains outstanding. |
 
 ## Confirmed implementation coverage
@@ -36,4 +36,4 @@ This audit covers workspace manifests, source and public facades, macro expansio
 
 ## Release gate
 
-The code validation is green. A license decision and GitHub repository setup/push remain before public release. See [release guide](RELEASE.md), [security policy](SECURITY.md), and [validation report](VALIDATION-REPORT.md).
+The code validation is green. The GitHub repository is currently private. A license decision and owner-approved public visibility are still required before public release. See [release guide](RELEASE.md), [security policy](SECURITY.md), and [validation report](VALIDATION-REPORT.md).
