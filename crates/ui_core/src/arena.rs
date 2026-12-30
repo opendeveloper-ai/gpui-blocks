@@ -127,3 +127,21 @@ pub(crate) fn read_lock<T>(lock: &RwLock<T>) -> RwLockReadGuard<'_, T> {
 pub(crate) fn write_lock<T>(lock: &RwLock<T>) -> RwLockWriteGuard<'_, T> {
     lock.write().unwrap_or_else(PoisonError::into_inner)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::GenerationalArena;
+
+    #[test]
+    fn removed_slots_are_reused_with_a_new_generation() {
+        let mut arena = GenerationalArena::new();
+        let (first_slot, first_generation) = arena.insert(1).unwrap();
+        assert_eq!(arena.remove(first_slot, first_generation), Some(1));
+
+        let (second_slot, second_generation) = arena.insert(2).unwrap();
+        assert_eq!(second_slot, first_slot);
+        assert_ne!(second_generation, first_generation);
+        assert_eq!(arena.get(first_slot, first_generation), None);
+        assert_eq!(arena.get(second_slot, second_generation), Some(&2));
+    }
+}

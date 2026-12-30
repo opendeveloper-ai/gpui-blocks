@@ -461,20 +461,6 @@ mod tests {
     }
 
     #[test]
-    fn signal_reuses_slot_with_a_new_generation() {
-        let first = Signal::new(1_u32);
-        let first_slot = (first.slot, first.generation);
-        assert!(first.invalidate());
-
-        let second = Signal::new(2_u32);
-        assert_eq!(second.slot, first_slot.0);
-        assert_ne!(second.generation, first_slot.1);
-        assert_eq!(first.try_get(), None);
-        assert_eq!(second.try_get(), Some(2));
-        second.invalidate();
-    }
-
-    #[test]
     fn signal_subscriber_is_not_called_under_the_arena_lock() {
         let signal = Signal::new(0_u32);
         let observed = Arc::new(Mutex::new(Vec::new()));
